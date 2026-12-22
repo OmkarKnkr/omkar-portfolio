@@ -146,72 +146,137 @@
 </section>
 
 <section class="section wrap" id="projects">
-<div class="head reveal">
-<p class="eyebrow">03 / SELECTED WORK</p>
-<h2>Some things I've been <span>working on.</span></h2>
-<p class="sub">Open a project overview for more context, or head straight to its repository.</p>
-</div>
+    <div class="head reveal">
+        <p class="eyebrow">03 / SELECTED WORK</p>
+        <h2>Some things I've been <span>working on.</span></h2>
+        <p class="sub">Explore my projects and experiments, or head straight to their repositories.</p>
+    </div>
 
-<div class="projects">
+    <div class="projects">
 
-<article class="project feature reveal">
-<div class="visual atlas">
-<img class="project-image" src="Images/Projects/Atlas_S3.png" alt="Atlas-S3 ESP32-S3 development board">
-<small>CUSTOM DEVELOPMENT BOARD / 4-LAYER</small>
-</div>
+        <!-- Atlas-S3 -->
+        <article class="project feature reveal"
+                 data-project="atlas"
+                 tabindex="0"
+                 role="button"
+                 aria-label="View Atlas-S3 project details">
 
-<div class="body">
-<p class="eyebrow">01 / EMBEDDED HARDWARE</p>
-<h3>Atlas-S3</h3>
-<p>A compact ESP32-S3 development board designed in KiCad, bringing together useful connectivity, sensor interfacing and a practical development workflow.</p>
-<div class="tags"><span>ESP32-S3</span><span>KiCad</span><span>BMI088</span><span>USB-C</span></div>
-<div class="project-actions">
-<button data-project="atlas">Project overview ↗</button>
-<a href="https://github.com/OmkarKnkr/Atlas-S3-DevBoard" target="_blank" rel="noreferrer">Repository ↗</a>
-</div>
-<span class="status">DESIGN PROJECT</span>
-</div>
-</article>
+            <div class="visual atlas">
+                <img class="project-image"
+                     src="Images/Projects/Atlas_S3.png"
+                     alt="Atlas-S3 ESP32-S3 development board">
+                <small>CUSTOM DEVELOPMENT BOARD / 4-LAYER</small>
+            </div>
 
-<article class="project reveal">
-<div class="visual sdr">
-<img class="project-image" src="Images/Projects/SDR.jpg" alt="Software-defined radio experiment setup">
-<small>SIGNALS · MODULATION · EXPERIMENTS</small>
-</div>
+            <div class="body">
+                <div class="project-heading">
+                    <div>
+                        <p class="eyebrow">01 / EMBEDDED HARDWARE</p>
+                        <h3>Atlas-S3</h3>
+                    </div>
+                </div>
 
-<div class="body">
-<p class="eyebrow">02 / COMMUNICATION SYSTEMS</p>
-<h3>SDR Experiments</h3>
-<p>A collection of practical GNU Radio and SDR experiments exploring signal generation, modulation, reception and analysis.</p>
-<div class="tags"><span>GNU Radio</span><span>HackRF</span><span>PlutoSDR</span><span>QPSK</span></div>
-<div class="project-actions">
-<button data-project="sdr">Project overview ↗</button>
-<a href="https://github.com/OmkarKnkr/PythonProjects" target="_blank" rel="noreferrer">Repository ↗</a>
-</div>
-<span class="status">EXPERIMENT LOG</span>
-</div>
-</article>
+                <p>A compact ESP32-S3 development board designed in KiCad, bringing together useful connectivity, sensor interfacing and a practical development workflow.</p>
 
-<article class="project reveal">
-<div class="visual pcb">
-<img class="project-image" src="Images/Projects/PCB.jpg" alt="PCB design and layout">
-<small>SCHEMATIC → LAYOUT → DESIGN</small>
-</div>
+                <div class="tags">
+                    <span>ESP32-S3</span>
+                    <span>KiCad</span>
+                    <span>BMI088</span>
+                    <span>USB-C</span>
+                </div>
 
-<div class="body">
-<p class="eyebrow">03 / HARDWARE DESIGN</p>
-<h3>PCB Designs</h3>
-<p>A collection of board designs and engineering work, documenting layout choices, circuit decisions and design considerations.</p>
-<div class="tags"><span>KiCad</span><span>Altium</span><span>Schematic</span><span>PCB Layout</span></div>
-<div class="project-actions">
-<button data-project="pcb">Project overview ↗</button>
-<a href="https://github.com/OmkarKnkr/PCB_Designs" target="_blank" rel="noreferrer">Repository ↗</a>
-</div>
-<span class="status">DESIGN PORTFOLIO</span>
-</div>
-</article>
+                <div class="project-actions">
+                    <a href="https://github.com/OmkarKnkr/Atlas-S3-DevBoard"
+                       target="_blank" rel="noreferrer">Repository ↗</a>
+                </div>
 
-</div>
+                <span class="status">DESIGN PROJECT</span>
+            </div>
+        </article>
+
+
+        <!-- SDR Experiments -->
+        <article class="project reveal"
+                 data-project="sdr"
+                 tabindex="0"
+                 role="button"
+                 aria-label="View SDR experiments">
+
+            <div class="visual sdr">
+                <img class="project-image"
+                     src="Images/Projects/SDR.jpg"
+                     alt="Software-defined radio experiment setup">
+                <small>SIGNALS · MODULATION · EXPERIMENTS</small>
+            </div>
+
+            <div class="body">
+                <div class="project-heading">
+                    <div>
+                        <p class="eyebrow">02 / RF & SIGNAL PROCESSING</p>
+                        <h3>SDR Experiments</h3>
+                    </div>
+                </div>
+
+                <p>Exploring software-defined radio through hands-on experiments with GNU Radio, HackRF, ADALM-Pluto and RTL-SDR, covering signal generation, modulation and wireless communication.</p>
+
+                <div class="tags">
+                    <span>GNU Radio</span>
+                    <span>HackRF</span>
+                    <span>ADALM-Pluto</span>
+                    <span>RTL-SDR</span>
+                </div>
+
+                <div class="project-actions">
+                    <a href="https://github.com/OmkarKnkr/PythonProjects"
+                       target="_blank" rel="noreferrer">Repository ↗</a>
+                </div>
+
+                <span class="status">EXPERIMENTS & RESEARCH</span>
+            </div>
+        </article>
+
+
+        <!-- PCB Designs -->
+        <article class="project reveal"
+                 data-project="pcb"
+                 tabindex="0"
+                 role="button"
+                 aria-label="View PCB designs">
+
+            <div class="visual pcb">
+                <img class="project-image"
+                     src="Images/Projects/PCB.jpg"
+                     alt="PCB design and layout">
+                <small>SCHEMATIC → LAYOUT → DESIGN</small>
+            </div>
+
+            <div class="body">
+                <div class="project-heading">
+                    <div>
+                        <p class="eyebrow">03 / HARDWARE DESIGN</p>
+                        <h3>PCB Designs</h3>
+                    </div>
+                </div>
+
+                <p>A collection of PCB design work involving schematic capture, component selection, routing and multilayer board design using professional EDA tools.</p>
+
+                <div class="tags">
+                    <span>KiCad</span>
+                    <span>Altium</span>
+                    <span>PCB Layout</span>
+                    <span>Hardware</span>
+                </div>
+
+                <div class="project-actions">
+                    <a href="https://github.com/OmkarKnkr/PCB_Designs"
+                       target="_blank" rel="noreferrer">Repository ↗</a>
+                </div>
+
+                <span class="status">DESIGN PORTFOLIO</span>
+            </div>
+        </article>
+
+    </div>
 </section>
 
 <section class="section soft" id="leadership">
@@ -395,24 +460,81 @@
 
 </main>
 
+
 <footer class="footer">
-<div class="wrap foot">
-<a class="logo" href="#home">omkar<span>.</span></a>
-<p>Designed & built with curiosity.</p>
-<span>© <span id="year">2026</span> Omkar Kunkolienker</span>
-</div>
+    <div class="wrap">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a class="logo" href="#home">omkar<span>.</span></a>
+                <p>Designed & built with curiosity.</p>
+                <span class="footer-callsign">HAM OPERATOR · VU35OK</span>
+            </div>
+
+            <div class="footer-links">
+                <div>
+                    <small>NAVIGATION</small>
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#contact">Contact</a>
+                </div>
+
+                <div>
+                    <small>CONNECT</small>
+                    <a href="https://github.com/OmkarKnkr" target="_blank" rel="noreferrer">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/omkarknkr/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                    <a href="https://www.instagram.com/ohmtronics/" target="_blank" rel="noreferrer">Instagram ↗</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year">2026</span> Omkar Kunkolienker</span>
+        </div>
+
+    </div>
 </footer>
 
-<dialog class="dialog" id="details">
-<div class="dialog-inner">
-<button class="close" aria-label="Close">×</button>
-<p class="eyebrow" id="dk"></p>
-<h2 id="dt"></h2>
-<p class="dialog-lead" id="dl"></p>
-<div class="dialog-content" id="dc"></div>
-<div class="dialog-tags" id="dtag"></div>
-<p class="dialog-note" id="dn"></p>
-</div>
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+    ↑
+</button>
+
+<dialog class="dialog" id="details"
+        aria-labelledby="dt"
+        aria-describedby="dl">
+
+    <div class="dialog-inner">
+
+        <button class="close" aria-label="Close dialog">×</button>
+
+        <div class="dialog-header">
+            <p class="eyebrow" id="dk"></p>
+            <h2 id="dt"></h2>
+            <p class="dialog-lead" id="dl"></p>
+        </div>
+
+        <div class="dialog-divider"></div>
+
+        <div class="dialog-content" id="dc"></div>
+
+        <div class="dialog-tags" id="dtag"></div>
+
+        <p class="dialog-note" id="dn"></p>
+
+        <div class="dialog-actions">
+            <a id="dp"
+               href="#"
+               target="_blank"
+               rel="noreferrer"
+               hidden>
+                View repository on GitHub ↗
+            </a>
+        </div>
+
+    </div>
 </dialog>
 
 <script src="script.js"></script>

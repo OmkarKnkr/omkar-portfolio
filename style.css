@@ -321,3 +321,480 @@
     align-self: flex-start;
     margin-top: 8px;
 }
+
+
+/* Enhanced footer */
+
+.footer {
+    padding: 55px 0 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    padding-bottom: 45px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-brand p {
+    color: #a1abc0;
+    font-size: 13px;
+}
+
+.footer-callsign {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #83adff;
+    margin-top: 8px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 75px;
+}
+
+.footer-links div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-links small {
+    font-family: 'DM Mono', monospace;
+    color: #83adff;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+.footer-links a,
+.footer-bottom a {
+    color: #a1abc0;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover,
+.footer-bottom a:hover {
+    color: #83adff;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #65718c;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+}
+
+@media (max-width: 600px) {
+    .footer-main {
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .footer-links {
+        justify-content: space-between;
+        gap: 25px;
+    }
+
+    .footer-bottom {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}
+
+
+/* Floating back-to-top button */
+
+.back-to-top {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 1000;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(131, 173, 255, 0.35);
+    border-radius: 50%;
+
+    background: #111a2b;
+    color: #83adff;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+
+    transition: all 0.25s ease;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: #83adff;
+    color: #080e20;
+    transform: translateY(-4px);
+}
+
+@media (max-width: 600px) {
+    .back-to-top {
+        right: 18px;
+        bottom: 18px;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+
+/* =================================
+   INTERACTION & HOVER POLISH
+================================= */
+
+/* Project cards */
+.project {
+    transition: transform 0.3s ease, border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.project:hover {
+    transform: translateY(-6px);
+    border-color: rgba(131, 173, 255, 0.4);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+}
+
+.project .project-image {
+    transition: transform 0.5s ease;
+}
+
+.project:hover .project-image {
+    transform: scale(1.045);
+}
+
+/* Buttons */
+.btn {
+    transition: transform 0.25s ease, background 0.25s ease,
+                color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Navigation links */
+nav a {
+    position: relative;
+    text-decoration: none;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 1px;
+    background: #83adff;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.25s ease;
+}
+
+nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Contact and footer links */
+.contact-detail a,
+.footer-links a {
+    transition: color 0.2s ease;
+}
+
+.contact-detail a:hover,
+.footer-links a:hover {
+    color: #83adff;
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #83adff;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+.project:focus-visible {
+    outline: 2px solid #83adff;
+    outline-offset: 5px;
+}
+
+
+/* =================================
+   PROJECT & LEADERSHIP DETAIL MODAL
+================================= */
+
+.dialog {
+    width: min(760px, calc(100% - 32px));
+    max-width: 760px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 1px solid rgba(139, 182, 255, 0.22);
+    border-radius: 16px;
+    background: #111b30;
+    color: var(--text);
+    padding: 0;
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.65);
+    scrollbar-width: thin;
+    scrollbar-color: #526585 #111b30;
+}
+
+.dialog::backdrop {
+    background: rgba(3, 7, 16, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+.dialog[open] {
+    animation: dialog-enter 0.28s ease-out;
+}
+
+@keyframes dialog-enter {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.dialog-inner {
+    padding: clamp(25px, 5vw, 48px);
+    position: relative;
+}
+
+.dialog-header {
+    padding-right: 30px;
+}
+
+.dialog-header .eyebrow {
+    margin-bottom: 15px;
+}
+
+.dialog h2 {
+    font-size: clamp(2.1rem, 5vw, 3.3rem);
+    line-height: 1.08;
+    letter-spacing: -0.065em;
+    margin: 0 0 18px;
+}
+
+.dialog-lead {
+    color: #c2cde1;
+    font-size: 0.91rem;
+    line-height: 1.8;
+    max-width: 620px;
+    margin: 0;
+}
+
+.dialog-divider {
+    height: 1px;
+    background: var(--line);
+    margin: 27px 0;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #17243b;
+    color: #cbd6e9;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.close:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: var(--bg);
+}
+
+.dialog-content {
+    color: #aebbd2;
+    font-size: 0.82rem;
+    line-height: 1.9;
+}
+
+.dialog-content h3 {
+    color: #eaf0fc;
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin: 26px 0 9px;
+    letter-spacing: -0.02em;
+}
+
+.dialog-content h3:first-child {
+    margin-top: 0;
+}
+
+.dialog-content p {
+    margin: 0 0 14px;
+}
+
+.dialog-content ul {
+    padding-left: 21px;
+    margin: 10px 0 18px;
+}
+
+.dialog-content li {
+    padding-left: 5px;
+    margin-bottom: 7px;
+}
+
+.dialog-content li::marker {
+    color: var(--blue);
+}
+
+.dialog-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.dialog-tags span {
+    font: 0.58rem var(--mono);
+    color: #cbd8f0;
+    padding: 7px 10px;
+    border: 1px solid rgba(139, 182, 255, 0.2);
+    border-radius: 5px;
+    background: rgba(139, 182, 255, 0.055);
+}
+
+.dialog-note {
+    border-top: 1px solid var(--line);
+    padding-top: 17px;
+    color: #8391aa;
+    font-size: 0.7rem;
+    line-height: 1.7;
+    margin: 28px 0 0;
+}
+
+.dialog-actions {
+    display: flex;
+    margin-top: 22px;
+}
+
+.dialog-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    background: var(--blue);
+    color: #0a1020;
+    border: 1px solid var(--blue);
+    border-radius: 5px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.dialog-actions a:hover {
+    background: #b1ceff;
+    transform: translateY(-2px);
+}
+
+.dialog-actions a[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .dialog {
+        max-height: 88vh;
+        width: calc(100% - 24px);
+        border-radius: 12px;
+    }
+
+    .dialog-inner {
+        padding: 26px 22px;
+    }
+
+    .dialog-header {
+        padding-right: 20px;
+    }
+
+    .close {
+        right: 13px;
+        top: 13px;
+        width: 32px;
+        height: 32px;
+    }
+
+    .dialog h2 {
+        font-size: 2rem;
+    }
+
+    .dialog-lead {
+        font-size: 0.83rem;
+    }
+
+    .dialog-content {
+        font-size: 0.78rem;
+    }
+
+    .dialog-divider {
+        margin: 21px 0;
+    }
+}
