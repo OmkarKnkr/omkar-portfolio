@@ -798,3 +798,352 @@ button:focus-visible {
         margin: 21px 0;
     }
 }
+
+
+/* =========================================
+   MOBILE EDITORIAL LAYOUT
+   ========================================= */
+
+@media (max-width: 680px) {
+
+    /* GLOBAL SPACING */
+    .wrap {
+        width: calc(100% - 40px);
+    }
+
+    .section {
+        padding: 88px 0;
+    }
+
+    .head {
+        margin-bottom: 36px;
+    }
+
+    .head h2,
+    .contact h2 {
+        font-size: clamp(2.5rem, 11vw, 3.5rem);
+        line-height: 1.08;
+    }
+
+    .sub {
+        font-size: 0.85rem;
+        line-height: 1.85;
+    }
+
+    /* HERO */
+    .hero {
+        padding-top: 58px;
+        padding-bottom: 65px;
+    }
+
+    .hero h1 {
+        font-size: clamp(3.5rem, 15vw, 5rem);
+        line-height: 0.98;
+    }
+
+    .hero h2 {
+        font-size: 1.15rem;
+        margin-top: 22px;
+    }
+
+    .hero p.desc {
+        font-size: 0.88rem;
+        line-height: 1.9;
+    }
+
+    .actions {
+        gap: 14px;
+        margin-top: 25px;
+    }
+
+    .meta {
+        margin-top: 32px;
+        gap: 10px;
+        line-height: 2;
+    }
+
+    .art {
+        margin-top: 25px;
+        height: 370px;
+    }
+
+    .profile-photo {
+        width: min(250px, 72%);
+        height: 310px;
+    }
+
+    /* ABOUT */
+    .about {
+        gap: 30px;
+    }
+
+    .statement {
+        font-size: 1.7rem;
+        line-height: 1.45;
+    }
+
+    .about p:not(.statement) {
+        font-size: 0.86rem;
+        line-height: 1.9;
+    }
+
+    .steps {
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 32px;
+    }
+
+    /* FOCUS: TWO-COLUMN GRID */
+    .grid4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .tile {
+        min-height: 0;
+        padding: 20px 16px;
+    }
+
+    .tile .symbol {
+        margin: 12px 0 16px;
+    }
+
+    .tile h3 {
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    .tile p {
+        font-size: 0.72rem;
+        line-height: 1.8;
+    }
+
+    .tags {
+        gap: 6px;
+    }
+
+    .tags span {
+        font-size: 0.49rem;
+        padding: 5px 6px;
+    }
+
+    /* PROJECTS */
+    .projects {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .project.feature {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .project .visual,
+    .project.feature .visual {
+        min-height: 245px;
+    }
+
+    .project .body {
+        padding: 25px 22px;
+    }
+
+    .project .body h3 {
+        font-size: 1.55rem;
+    }
+
+    .project .body > p {
+        font-size: 0.82rem;
+        line-height: 1.85;
+    }
+
+    .project-actions {
+        margin-top: 22px;
+    }
+
+    /* LEADERSHIP */
+    .leadership {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .role {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px 15px;
+        min-height: 190px;
+    }
+
+    .role .badge {
+        width: 42px;
+        height: 42px;
+    }
+
+    .role .copy {
+        gap: 6px;
+    }
+
+    .role strong {
+        font-size: 0.8rem;
+    }
+
+    .role em {
+        font-size: 0.68rem;
+        line-height: 1.7;
+    }
+
+    .role .arrow {
+        display: none;
+    }
+
+    /* OUTSIDE THE WORKBENCH */
+    .beyond {
+        grid-template-columns: 1fr;
+        gap: 0;
+        border: 0;
+    }
+
+    .beyond > div {
+        padding: 25px 22px;
+        border: 1px solid var(--line);
+        border-bottom: 0;
+        background: #141f38bd;
+    }
+
+    .beyond > div:first-child {
+        border-radius: 10px 10px 0 0;
+    }
+
+    .beyond > div:last-child {
+        border: 1px solid var(--line);
+        border-radius: 0 0 10px 10px;
+    }
+
+    .beyond h3 {
+        font-size: 1rem;
+    }
+
+    .beyond p {
+        font-size: 0.78rem;
+        line-height: 1.8;
+    }
+
+    /* CONTACT */
+    .contact {
+        padding: 85px 0;
+    }
+
+    .contact-layout {
+        margin-top: 40px;
+        gap: 42px;
+    }
+
+    .contact-info {
+        gap: 23px;
+    }
+
+    .contact-form {
+        padding: 23px 19px;
+        gap: 22px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 15px;
+        font-size: 14px;
+    }
+
+    .contact-form button {
+        width: 100%;
+        justify-content: center;
+        min-height: 48px;
+    }
+
+    /* FOOTER */
+    .footer {
+        padding-top: 45px;
+    }
+
+    .footer-main {
+        gap: 38px;
+        padding-bottom: 35px;
+    }
+
+    .footer-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .footer-links a {
+        padding: 4px 0;
+    }
+
+    .footer-bottom {
+        font-size: 0.58rem;
+        line-height: 1.8;
+    }
+
+    /* MODAL */
+    .dialog {
+        width: calc(100% - 24px);
+        max-height: 86vh;
+    }
+
+    .dialog-inner {
+        padding: 28px 22px;
+    }
+
+    /* TOUCH INTERACTION */
+    .project,
+    .role,
+    .btn {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .project:hover,
+    .role:hover,
+    .btn:hover {
+        transform: none;
+    }
+}
+
+/* SMALLER PHONES */
+@media (max-width: 390px) {
+
+    .wrap {
+        width: calc(100% - 32px);
+    }
+
+    .grid4,
+    .leadership {
+        grid-template-columns: 1fr;
+    }
+
+    .tile {
+        padding: 23px;
+    }
+
+    .role {
+        min-height: 0;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .hero h1 {
+        font-size: 3.35rem;
+    }
+
+    .art {
+        height: 340px;
+    }
+
+    .profile-photo {
+        height: 285px;
+    }
+}
