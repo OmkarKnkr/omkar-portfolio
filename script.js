@@ -13,3 +13,94 @@ document.querySelectorAll('[data-project],[data-role]').forEach(b=>b.addEventLis
 document.querySelector('.close').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 const mb=document.querySelector('.menu'),nl=document.querySelector('.navlinks');mb.addEventListener('click',()=>{let o=nl.classList.toggle('open');mb.setAttribute('aria-expanded',String(o));});nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
 $('year').textContent=new Date().getFullYear();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+
+// Contact form AJAX submission and toast notification
+(() => {
+    const form = document.querySelector(".contact-form");
+
+    if (!form) return;
+
+    let toastTimer;
+
+    const toast = document.createElement("div");
+    toast.className = "form-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+
+    toast.innerHTML = `
+        <span class="form-toast-icon"></span>
+        <div class="form-toast-content">
+            <strong></strong>
+            <p></p>
+        </div>
+    `;
+
+    document.body.appendChild(toast);
+
+    function showToast(title, message, isError = false) {
+        clearTimeout(toastTimer);
+
+        toast.classList.toggle("error", isError);
+        toast.querySelector(".form-toast-icon").textContent =
+            isError ? "!" : "✓";
+        toast.querySelector("strong").textContent = title;
+        toast.querySelector("p").textContent = message;
+
+        toast.classList.add("show");
+
+        toastTimer = setTimeout(() => {
+            toast.classList.remove("show");
+        }, 5000);
+    }
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const button = form.querySelector('button[type="submit"]');
+        const originalText = button.textContent;
+
+        button.disabled = true;
+        button.textContent = "Sending...";
+
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: {
+                    Accept: "application/json"
+                }
+            });
+
+            if (response.ok) {
+                form.reset();
+
+                showToast(
+                    "Message sent successfully!",
+                    "Thanks for reaching out. I'll get back to you as soon as possible."
+                );
+            } else {
+                const result = await response.json().catch(() => ({}));
+
+                const message = result.errors
+                    ? result.errors.map(error => error.message).join(" ")
+                    : "Please try again in a moment.";
+
+                showToast(
+                    "Couldn't send your message",
+                    message,
+                    true
+                );
+            }
+        } catch (error) {
+            showToast(
+                "Something went wrong",
+                "Please check your internet connection and try again.",
+                true
+            );
+        } finally {
+            button.disabled = false;
+            button.textContent = originalText;
+        }
+    });
+})();

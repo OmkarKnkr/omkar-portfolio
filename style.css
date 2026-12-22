@@ -86,3 +86,238 @@
 .visual small {
     z-index: 1;
 }
+
+/* Contact section */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 65px;
+    margin-top: 55px;
+    align-items: start;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.contact-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #8bb6ff38;
+    border-radius: 10px;
+    color: #8bb6ff;
+    font-size: 22px;
+    background: #8bb6ff0b;
+}
+
+.contact-detail div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.contact-detail small {
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #8994aa;
+}
+
+.contact-detail strong,
+.contact-detail a {
+    color: #e8edf8;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.contact-detail a:hover {
+    color: #8bb6ff;
+}
+
+.contact-note {
+    border-left: 2px solid #8bb6ff;
+    padding: 5px 0 5px 18px;
+    margin-top: 12px;
+    max-width: 340px;
+}
+
+.contact-note p {
+    color: #a1abc0;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 30px;
+    border: 1px solid #8bb6ff25;
+    border-radius: 14px;
+    background: #111a2b;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #c5cede;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #8bb6ff2b;
+    border-radius: 7px;
+    outline: none;
+    background: #0a1020;
+    color: #e8edf8;
+    font-family: "Manrope", sans-serif;
+    font-size: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #8bb6ff;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #66738a;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form button {
+    align-self: flex-start;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+@media (max-width: 900px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .contact-info {
+        gap: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .contact-form {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-layout {
+        gap: 32px;
+    }
+}
+
+
+/* Contact form notification */
+.form-toast {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 9999;
+    width: min(360px, calc(100vw - 40px));
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    background: #111a2b;
+    border: 1px solid #8bb6ff45;
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.form-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.form-toast-icon {
+    font-size: 21px;
+    line-height: 1;
+    color: #70d6a1;
+}
+
+.form-toast.error .form-toast-icon {
+    color: #ff8585;
+}
+
+.form-toast-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-toast-content strong {
+    color: #e8edf8;
+    font-size: 13px;
+}
+
+.form-toast-content p {
+    color: #a1abc0;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.contact-form button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+@media (max-width: 600px) {
+    .form-toast {
+        right: 15px;
+        bottom: 15px;
+        width: calc(100vw - 30px);
+    }
+}
+
+/* Resume download button */
+.resume-download {
+    align-self: flex-start;
+    margin-top: 8px;
+}
