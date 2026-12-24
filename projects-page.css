@@ -1,0 +1,309 @@
+
+/* =================================
+   PROJECTS PAGE INTRO
+================================= */
+
+.projects-intro {
+    padding-top: 115px;
+    padding-bottom: 65px;
+}
+
+.projects-intro h1 {
+    max-width: 850px;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.09em;
+    margin: 0;
+}
+
+.projects-intro h1 span {
+    color: var(--blue);
+}
+
+.projects-description {
+    max-width: 570px;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.9;
+}
+
+.projects-count {
+    display: flex;
+    justify-content: space-between;
+    max-width: 100%;
+    margin-top: 65px;
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: var(--soft);
+    font: 0.6rem var(--mono);
+    letter-spacing: 0.12em;
+}
+
+
+/* =================================
+   PROJECT LIST
+================================= */
+
+.projects-section {
+    padding-bottom: 110px;
+}
+
+.projects-section .projects {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px;
+    counter-reset: project-number;
+}
+
+/* Each project window */
+
+.projects-section .project.project-link,
+.projects-section .project.project-link.feature {
+    position: relative;
+    display: grid !important;
+    grid-template-columns: 260px minmax(0, 1fr) !important;
+    grid-template-rows: 260px !important;
+    grid-column: auto !important;
+    width: 100% !important;
+    height: 260px !important;
+    min-height: 260px !important;
+    max-height: 260px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    align-items: stretch;
+    background: #11151e;
+    border: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    counter-increment: project-number;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+/* LEFT: Image window */
+
+.projects-section .project.project-link .visual,
+.projects-section .project.project-link.feature .visual {
+    position: relative;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 260px !important;
+    height: 260px !important;
+    min-height: 260px !important;
+    max-height: 260px !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Image itself */
+
+.projects-section .project.project-link .project-image {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.5s ease;
+}
+
+/* RIGHT: Text content */
+
+.projects-section .project.project-link .body {
+    position: relative;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100% !important;
+    height: 260px !important;
+    min-width: 0;
+    padding: 22px 32px !important;
+    overflow: hidden;
+}
+
+/* Project number */
+
+.projects-section .project.project-link .body::after {
+    content: "0" counter(project-number);
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    color: var(--soft);
+    font: 0.65rem var(--mono);
+    letter-spacing: 0.12em;
+}
+
+/* Title */
+
+.projects-section .project.project-link .body h3 {
+    font-size: 1.55rem;
+    margin: 5px 0 7px;
+    padding-right: 35px;
+}
+
+/* Description */
+
+.projects-section .project.project-link .body > p:not(.eyebrow) {
+    max-width: 650px;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    line-height: 1.65;
+}
+
+/* Tags */
+
+.projects-section .project.project-link .tags {
+    margin-top: 8px;
+}
+
+/* GitHub link */
+
+.projects-section .project.project-link .project-actions {
+    margin-top: 10px;
+    padding-top: 8px;
+}
+
+.projects-section .project.project-link .project-actions span {
+    color: var(--blue);
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.projects-section .project.project-link:hover .project-actions span {
+    color: var(--text);
+}
+
+/* Status */
+
+.projects-section .project.project-link .status {
+    margin-top: 7px;
+}
+
+/* Hover */
+
+.projects-section .project.project-link:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+}
+
+.projects-section .project.project-link:hover .project-image {
+    transform: scale(1.04);
+}
+
+/* Keyboard focus */
+
+.projects-section .project.project-link:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 5px;
+}
+
+
+/* =================================
+   BACK HOME LINK
+================================= */
+
+.back-home {
+    display: inline-block;
+    margin-top: 55px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.75rem;
+    transition: color 0.2s ease;
+}
+
+.back-home:hover {
+    color: var(--blue);
+}
+
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 680px) {
+
+    .projects-intro {
+        padding-top: 75px;
+        padding-bottom: 45px;
+    }
+
+    .projects-intro h1 {
+        font-size: clamp(3.1rem, 14vw, 4.8rem);
+    }
+
+    .projects-description {
+        font-size: 0.85rem;
+    }
+
+    .projects-count {
+        margin-top: 45px;
+        font-size: 0.52rem;
+    }
+
+    .projects-section {
+        padding-bottom: 80px;
+    }
+
+    .projects-section .projects {
+        gap: 16px;
+    }
+
+    /* Stack image above text on mobile */
+
+    .projects-section .project.project-link,
+    .projects-section .project.project-link.feature {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: 190px auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+    }
+
+    .projects-section .project.project-link .visual,
+    .projects-section .project.project-link.feature .visual {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        width: 100% !important;
+        height: 190px !important;
+        min-height: 190px !important;
+        max-height: 190px !important;
+    }
+
+    .projects-section .project.project-link .body {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        height: auto !important;
+        min-height: 0;
+        padding: 23px 20px !important;
+        overflow: visible;
+    }
+
+    .projects-section .project.project-link .body::after {
+        top: 23px;
+        right: 20px;
+    }
+
+    .projects-section .project.project-link .body h3 {
+        font-size: 1.4rem;
+    }
+
+    .projects-section .project.project-link .body > p:not(.eyebrow) {
+        font-size: 0.82rem;
+    }
+
+    .projects-section .project.project-link:hover {
+        transform: none;
+    }
+
+    .back-home {
+        margin-top: 40px;
+    }
+}
