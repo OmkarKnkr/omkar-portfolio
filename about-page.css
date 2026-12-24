@@ -1,0 +1,460 @@
+
+/* =========================================
+   ABOUT PAGE
+========================================= */
+
+/* =========================================
+   ABOUT INTRODUCTION
+========================================= */
+
+.about-section {
+    padding: 125px 0 110px;
+}
+
+.about-section .head {
+    max-width: 900px;
+    margin-bottom: 65px;
+}
+
+.about-section .head h1 {
+    max-width: 900px;
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.085em;
+    margin: 18px 0 0;
+}
+
+.about-section .head h1 span {
+    display: block;
+    color: var(--blue);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.7fr);
+    gap: 90px;
+    align-items: start;
+}
+
+.about-text {
+    max-width: 680px;
+}
+
+.about-text p {
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.95;
+    margin-bottom: 22px;
+}
+
+.about-text .about-lead {
+    color: var(--text);
+    font-size: 1.25rem;
+    line-height: 1.7;
+    font-weight: 600;
+    margin-bottom: 28px;
+}
+
+.about-approach {
+    padding: 28px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.about-approach > .eyebrow {
+    margin-bottom: 28px;
+}
+
+.approach-item {
+    display: grid;
+    grid-template-columns: 35px 1fr;
+    gap: 15px;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+}
+
+.approach-number {
+    color: var(--blue);
+    font: 0.7rem var(--mono);
+    padding-top: 5px;
+}
+
+.approach-item h3 {
+    font-size: 1rem;
+    margin: 0 0 8px;
+}
+
+.approach-item p {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.75;
+    margin: 0;
+}
+
+
+/* =========================================
+   SHARED SECTION HEADINGS
+========================================= */
+
+.focus-section,
+.leadership-section,
+.beyond-section {
+    padding: 100px 0;
+    border-top: 1px solid var(--line);
+}
+
+.focus-section .head,
+.leadership-section .head,
+.beyond-section .head {
+    max-width: 650px;
+    margin-bottom: 55px;
+}
+
+.focus-section .head h2,
+.leadership-section .head h2,
+.beyond-section .head h2 {
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.07em;
+    margin: 15px 0;
+}
+
+.focus-section .head > p:last-child,
+.leadership-section .head > p:last-child,
+.beyond-section .head > p:last-child {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.85;
+}
+
+
+/* =========================================
+   AREAS OF FOCUS
+========================================= */
+
+.focus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.focus-card {
+    position: relative;
+    padding: 35px;
+    min-height: 260px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.015);
+    transition: border-color 0.3s ease,
+                transform 0.3s ease,
+                background 0.3s ease;
+}
+
+.focus-card:hover {
+    border-color: var(--blue);
+    background: rgba(255, 255, 255, 0.025);
+    transform: translateY(-4px);
+}
+
+.focus-number {
+    display: inline-block;
+    color: var(--blue);
+    font: 0.7rem var(--mono);
+    margin-bottom: 28px;
+}
+
+.focus-card h3 {
+    font-size: 1.35rem;
+    letter-spacing: -0.04em;
+    margin: 0 0 12px;
+}
+
+.focus-card > p {
+    max-width: 470px;
+    color: var(--muted);
+    font-size: 0.83rem;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.focus-card .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.focus-card .tags span {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    color: var(--soft);
+    font: 0.62rem var(--mono);
+}
+
+
+/* =========================================
+   LEADERSHIP & EXPERIENCE
+========================================= */
+
+.leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.leadership-card {
+    position: relative;
+    padding: 32px;
+    min-height: 265px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.015);
+    cursor: pointer;
+    transition: border-color 0.3s ease,
+                transform 0.3s ease,
+                background 0.3s ease;
+}
+
+.leadership-card:hover {
+    border-color: var(--blue);
+    background: rgba(255, 255, 255, 0.025);
+    transform: translateY(-4px);
+}
+
+.leadership-card:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
+.leadership-card > .eyebrow {
+    margin-bottom: 25px;
+}
+
+.leadership-card h3 {
+    font-size: 1.3rem;
+    letter-spacing: -0.04em;
+    margin: 0 0 8px;
+}
+
+.leadership-role {
+    color: var(--blue) !important;
+    font: 0.68rem var(--mono) !important;
+    margin-bottom: 18px !important;
+}
+
+.leadership-card > p:not(.eyebrow):not(.leadership-role) {
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.8;
+}
+
+.card-more {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--soft);
+    font: 0.65rem var(--mono);
+    transition: color 0.2s ease;
+}
+
+.leadership-card:hover .card-more {
+    color: var(--blue);
+}
+
+
+/* =========================================
+   BEYOND ENGINEERING
+========================================= */
+
+.beyond-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.beyond-card {
+    padding: 30px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.015);
+    transition: border-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.beyond-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-4px);
+}
+
+.beyond-card h3 {
+    font-size: 1.1rem;
+    letter-spacing: -0.03em;
+    margin: 0 0 15px;
+}
+
+.beyond-card p {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.85;
+    margin: 0;
+}
+
+.beyond-card strong {
+    color: var(--text);
+}
+
+
+/* =========================================
+   RESUME SECTION
+========================================= */
+
+.resume-section {
+    padding: 100px 0 120px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+}
+
+.resume-section .wrap {
+    max-width: 720px;
+}
+
+.resume-section .eyebrow {
+    margin-bottom: 20px;
+}
+
+.resume-section h2 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.1;
+    letter-spacing: -0.07em;
+    margin: 0 0 20px;
+}
+
+.resume-section > .wrap > p:not(.eyebrow) {
+    max-width: 550px;
+    margin: 0 auto 30px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.85;
+}
+
+.resume-section .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .about-text {
+        max-width: 100%;
+    }
+
+    .about-approach {
+        max-width: 650px;
+    }
+
+    .beyond-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 680px) {
+
+    .about-section {
+        padding: 85px 0 75px;
+    }
+
+    .about-section .head {
+        margin-bottom: 40px;
+    }
+
+    .about-section .head h1 {
+        font-size: clamp(2.8rem, 12vw, 4.2rem);
+    }
+
+    .about-content {
+        gap: 35px;
+    }
+
+    .about-text p {
+        font-size: 0.86rem;
+    }
+
+    .about-text .about-lead {
+        font-size: 1.08rem;
+    }
+
+    .about-approach {
+        padding: 22px;
+    }
+
+    .focus-section,
+    .leadership-section,
+    .beyond-section {
+        padding: 75px 0;
+    }
+
+    .focus-section .head,
+    .leadership-section .head,
+    .beyond-section .head {
+        margin-bottom: 35px;
+    }
+
+    .focus-section .head h2,
+    .leadership-section .head h2,
+    .beyond-section .head h2 {
+        font-size: 2.6rem;
+    }
+
+    .focus-grid,
+    .leadership-grid,
+    .beyond-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .focus-card,
+    .leadership-card {
+        min-height: auto;
+        padding: 26px;
+    }
+
+    .focus-number {
+        margin-bottom: 20px;
+    }
+
+    .beyond-card {
+        padding: 26px;
+    }
+
+    .resume-section {
+        padding: 75px 0 90px;
+    }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .focus-card,
+    .leadership-card,
+    .beyond-card {
+        transition: none;
+    }
+
+    .focus-card:hover,
+    .leadership-card:hover,
+    .beyond-card:hover {
+        transform: none;
+    }
+}

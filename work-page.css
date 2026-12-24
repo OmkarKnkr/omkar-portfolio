@@ -307,3 +307,65 @@
         margin-top: 40px;
     }
 }
+
+/* =================================
+   MOBILE WIDTH / OVERFLOW FIX
+================================= */
+
+.projects-intro,
+.projects-section,
+.projects-section .projects,
+.projects-section .project,
+.projects-section .project .body,
+.projects-section .project .visual {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.projects-intro h1,
+.projects-description,
+.projects-section .project .body h3,
+.projects-section .project .body p {
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+.projects-count {
+    min-width: 0;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.projects-section .project .tags {
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+
+.projects-section .project .body > * {
+    max-width: 100%;
+}
+
+@media (max-width: 680px) {
+    .projects-intro {
+        width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .projects-intro h1 {
+        font-size: clamp(2.7rem, 12vw, 4.2rem);
+    }
+
+    .projects-section .project.project-link,
+    .projects-section .project.project-link.feature {
+        width: 100% !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .projects-section .project.project-link .visual,
+    .projects-section .project.project-link .body {
+        min-width: 0;
+        max-width: 100%;
+    }
+}

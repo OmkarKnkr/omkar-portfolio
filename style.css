@@ -1303,28 +1303,42 @@ nav {
 }
 
 
-/* 13. BACK TO TOP */
+/* =========================================
+   13. BACK TO TOP
+   ========================================= */
 
 .back-to-top {
     position: fixed;
-    right: 28px;
-    bottom: 28px;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
     z-index: 1000;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 46px;
     height: 46px;
+    padding: 0;
+    box-sizing: border-box;
+
     border: 1px solid rgba(100, 140, 255, 0.35);
     border-radius: 50%;
     background: #111a2b;
     color: var(--blue);
     font-size: 22px;
+
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
     transform: translateY(12px);
-    transition: all 0.25s ease;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease,
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease;
 }
 
 .back-to-top.visible {
@@ -1338,7 +1352,6 @@ nav {
     color: #080e20;
     transform: translateY(-4px);
 }
-
 
 /* 14. MODALS */
 
@@ -2007,36 +2020,34 @@ nav {
         margin: 21px 0;
     }
 
-    /* Touch behaviour */
+/* Floating controls */
 
-    .project:hover,
-    .role:hover,
-    .btn:hover {
-        transform: none;
-    }
+.back-to-top {
+    position: fixed;
+    right: 12px;
+    left: auto;
+    bottom: 12px;
 
-    .role:hover {
-        padding-left: 4px;
-    }
+    width: 42px;
+    height: 42px;
+    max-width: 42px;
 
-    .role .arrow {
-        display: none;
-    }
+    transform: translateY(12px);
+}
 
-    /* Floating controls */
+.back-to-top.visible {
+    transform: translateY(0);
+}
 
-    .back-to-top {
-        right: 18px;
-        bottom: 18px;
-        width: 42px;
-        height: 42px;
-    }
+.back-to-top:hover {
+    transform: none;
+}
 
-    .form-toast {
-        right: 15px;
-        bottom: 15px;
-        width: calc(100vw - 30px);
-    }
+.form-toast {
+    right: 15px;
+    bottom: 15px;
+    width: calc(100vw - 30px);
+}
 }
 
 /* VERY SMALL PHONES */
@@ -2205,3 +2216,303 @@ nav {
         width: 100%;
     }
 }
+
+/* =========================================
+   MULTI-PAGE PORTFOLIO SUPPORT
+   ========================================= */
+
+/* Active navigation link */
+
+.navlinks a[aria-current="page"]:not(.cta) {
+    color: var(--text);
+}
+
+.navlinks a[aria-current="page"]:not(.cta)::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Shared page content */
+
+main {
+    min-width: 0;
+}
+
+section[id] {
+    scroll-margin-top: 100px;
+}
+
+/* Consistent hover behaviour for navigation */
+
+.navlinks a,
+.footer-links a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Ensure page-specific content does not overflow */
+
+.wrap > *,
+main > * {
+    min-width: 0;
+}
+
+/* Shared page heading spacing */
+
+.page-intro {
+    padding: 110px 0 75px;
+}
+
+.page-intro .head {
+    margin-bottom: 0;
+}
+
+/* Shared empty/placeholder visual treatment */
+
+.visual img {
+    max-width: 100%;
+}
+
+/* Responsive page introduction */
+
+@media (max-width: 680px) {
+    .page-intro {
+        padding: 75px 0 50px;
+    }
+
+    section[id] {
+        scroll-margin-top: 78px;
+    }
+}
+
+
+/* =========================================
+   MOBILE HERO REFINEMENTS
+   ========================================= */
+
+@media (max-width: 680px) {
+
+    /* Reclaim some space below the navigation */
+    .hero {
+        padding-top: 40px;
+        padding-bottom: 65px;
+    }
+
+    /* Keep the name prominent but controlled */
+    .hero h1 {
+        line-height: 0.96;
+    }
+
+    /* Make the CTA arrangement intentional */
+    .actions {
+        display: grid;
+        grid-template-columns: max-content max-content;
+        align-items: center;
+        justify-content: start;
+        gap: 12px 14px;
+    }
+
+    .actions .btn {
+        justify-content: center;
+        width: fit-content;
+    }
+
+    /* Keep the portrait visually separated */
+    .art {
+        margin-top: 15px;
+    }
+}
+
+/* Narrow phones */
+@media (max-width: 390px) {
+    .hero {
+        padding-top: 35px;
+    }
+
+    .actions {
+        column-gap: 10px;
+    }
+}
+
+
+/* =========================================
+   SELECTED WORK — MOBILE REFINEMENTS
+   ========================================= */
+
+@media (max-width: 680px) {
+
+    #selected-work {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    #selected-work .head {
+        margin-bottom: 32px;
+    }
+
+    #selected-work .project .visual {
+        height: auto;
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+    }
+
+    #selected-work .project .body {
+        padding: 23px 20px;
+    }
+
+    #selected-work .project .body h3 {
+        font-size: 1.5rem;
+    }
+
+    #selected-work .project .tags {
+        margin-top: 18px;
+    }
+
+    #selected-work .project .status {
+        margin-top: 18px;
+    }
+
+    #selected-work .all-projects-link {
+        margin-top: 32px;
+    }
+}
+
+/* Very narrow screens */
+@media (max-width: 390px) {
+    #selected-work .project .visual {
+        aspect-ratio: 4 / 3;
+    }
+
+    #selected-work .project .body {
+        padding: 20px 17px;
+    }
+}
+
+
+/* =========================================
+   CONTACT & FOOTER — MOBILE REFINEMENTS
+   ========================================= */
+
+@media (max-width: 680px) {
+
+    /* Contact section */
+    .contact {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .contact-layout {
+        margin-top: 35px;
+        gap: 38px;
+    }
+
+    .contact-detail {
+        gap: 14px;
+        padding: 15px 0;
+    }
+
+    .contact-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .contact-detail strong,
+    .contact-detail a {
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-note {
+        margin-top: 20px;
+    }
+
+    /* Form */
+    .contact-form {
+        min-width: 0;
+    }
+
+    .contact-form .form-group {
+        margin-bottom: 16px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        min-width: 0;
+        border-radius: 3px;
+    }
+
+    .contact-form button {
+        width: 100%;
+        min-height: 50px;
+    }
+
+    /* Footer */
+    .footer-main {
+        gap: 32px;
+        padding: 42px 0;
+    }
+
+    .footer-links {
+        gap: 18px;
+    }
+
+    .footer-links div {
+        gap: 10px;
+    }
+
+    .footer-links small {
+        margin-bottom: 10px;
+    }
+
+    .footer-links a {
+        font-size: 12px;
+        padding: 5px 0;
+    }
+
+    .footer-bottom {
+        padding: 18px 0;
+    }
+}
+
+/* =================================
+   MOBILE WIDTH / OVERFLOW FIX
+================================= */
+
+.projects-intro,
+.projects-section,
+.projects-section .projects,
+.projects-section .project,
+.projects-section .project .body,
+.projects-section .project .visual {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.projects-intro h1,
+.projects-description,
+.projects-section .project .body h3,
+.projects-section .project .body p {
+    overflow-wrap: break-word;
+    min-width: 0;
+}
+
+.projects-count {
+    min-width: 0;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.projects-section .project .tags {
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+
+.projects-section .project .body > * {
+    max-width: 100%;
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
