@@ -1,0 +1,108 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']]
+        },
+        options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        }
+    };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Article | Omkar Kunkolienker</title>
+    <meta name="description" content="Engineering articles, experiments and technical notes by Omkar Kunkolienker.">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="article-page.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script src="article.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="wrap">
+            <a href="index.html" class="logo">OK<span>.</span></a>
+
+            <button class="menu" type="button"
+                    aria-label="Toggle navigation"
+                    aria-controls="primary-navigation"
+                    aria-expanded="false">☰</button>
+
+            <div class="navlinks" id="primary-navigation">
+                <a href="index.html">Home</a>
+                <a href="work.html">Work</a>
+                <a href="journal.html">Journal</a>
+                <a href="about.html">About</a>
+                <a href="index.html#contact" class="nav-cta">Get in touch</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="article-page wrap">
+
+        <a href="journal.html" class="article-back">
+            ← Back to Journal
+        </a>
+
+        <header class="article-header">
+            <div class="article-meta">
+                <span id="article-category">LOADING</span>
+                <span class="meta-divider">/</span>
+                <span id="article-date"></span>
+                <span class="meta-divider">/</span>
+                <span id="article-read-time"></span>
+            </div>
+
+            <h1 id="article-title">Loading article...</h1>
+
+            <p id="article-description" class="article-description"></p>
+
+            <div id="article-tags" class="article-tags"></div>
+        </header>
+
+        <div class="article-cover" id="article-cover" hidden>
+            <img id="article-cover-image" src="" alt="">
+        </div>
+
+        <div class="article-layout">
+            <article class="article-content" id="article-content">
+                <p>Fetching article content...</p>
+            </article>
+        </div>
+
+        <footer class="article-footer">
+            <p>End of article.</p>
+            <a href="journal.html">← Explore more from the Journal</a>
+        </footer>
+
+    </main>
+
+    <footer class="footer">
+        <div class="wrap footer-bottom">
+            <span>© <span id="year"></span> Omkar Kunkolienker</span>
+            <a href="index.html">Back to home ↑</a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

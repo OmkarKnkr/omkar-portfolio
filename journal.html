@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0b0d12">
+    <meta name="description" content="Engineering articles, project logs, experiments and notes by Omkar Kunkolienker.">
+
+    <meta property="og:title" content="Journal | Omkar Kunkolienker">
+    <meta property="og:description" content="Technical writing, engineering experiments and project notes.">
+    <meta property="og:type" content="website">
+
+    <title>Journal | Omkar Kunkolienker</title>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="journal-page.css">
+
+    <style>
+        .journal-feature-link,
+        .journal-card-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .journal-feature-link:hover,
+        .journal-card-link:hover {
+            color: inherit;
+        }
+
+        .journal-feature-link:focus-visible,
+        .journal-card-link:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 5px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <nav class="wrap">
+        <a class="logo" href="index.html">omkar<span>.</span></a>
+
+        <button class="menu"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-controls="primary-navigation"
+                aria-expanded="false">☰</button>
+
+        <div class="navlinks" id="primary-navigation">
+            <a href="index.html">Home</a>
+            <a href="work.html">Work</a>
+            <a href="journal.html" aria-current="page">Journal</a>
+            <a href="about.html">About</a>
+            <a class="cta" href="index.html#contact">Get in touch ↗</a>
+        </div>
+    </nav>
+</header>
+
+
+<main>
+
+    <!-- JOURNAL INTRO -->
+
+    <section class="journal-intro wrap">
+
+        <div class="journal-heading">
+            <p class="eyebrow">
+                <span class="dot"></span>
+                ENGINEERING / NOTES / IDEAS
+            </p>
+
+            <h1>Thoughts, experiments<br> & <span>things I've learned.</span></h1>
+
+            <p class="journal-description">
+                A space to document what I'm building, exploring and figuring out.
+                From detailed technical articles to small project updates and
+                engineering observations.
+            </p>
+        </div>
+
+        <div class="journal-meta">
+            <span>PERSONAL ENGINEERING JOURNAL</span>
+            <span>EST. 2026</span>
+        </div>
+
+    </section>
+
+
+    <!-- JOURNAL CONTENT -->
+
+    <section class="journal-content wrap">
+
+        <!-- FILTERS -->
+
+        <div class="journal-toolbar">
+
+            <div class="journal-toolbar-label">
+                <span class="eyebrow">THE ARCHIVE</span>
+                <span class="journal-count">WRITING & FIELD NOTES</span>
+            </div>
+
+            <div class="journal-filters" role="group" aria-label="Filter journal entries">
+
+                <button class="journal-filter active" data-filter="all" aria-pressed="true">
+                    All
+                </button>
+
+                <button class="journal-filter" data-filter="article" aria-pressed="false">
+                    Articles
+                </button>
+
+                <button class="journal-filter" data-filter="field-note" aria-pressed="false">
+                    Field notes
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- FEATURED ENTRY -->
+
+        <a href="article.html?post=transmission-lines"
+           class="journal-feature journal-feature-link"
+           data-type="article"
+           aria-label="Read Understanding Transmission Lines">
+
+            <div class="journal-feature-visual">
+                <div class="feature-visual-content">
+                    <span>01 / TECHNICAL EXPLORATION</span>
+
+                    <div class="feature-graphic">
+                        <div class="feature-wave wave-one"></div>
+                        <div class="feature-wave wave-two"></div>
+                        <div class="feature-wave wave-three"></div>
+                        <span>RF / SIGNAL INTEGRITY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="journal-feature-body">
+
+                <div class="journal-entry-meta">
+                    <span>FEATURED TOPIC</span>
+                    <span>TECHNICAL ARTICLE</span>
+                </div>
+
+                <h2>Understanding transmission lines</h2>
+
+                <p>
+                    Exploring signal propagation, impedance, reflections and
+                    the behaviour of electrical signals along transmission lines.
+                </p>
+
+                <div class="journal-tags">
+                    <span>Signal Integrity</span>
+                    <span>RF</span>
+                    <span>Electronics</span>
+                </div>
+
+                <span class="journal-read-link">READ ARTICLE ↗</span>
+
+            </div>
+
+        </a>
+
+
+        <!-- RECENT ENTRIES -->
+
+        <div class="journal-section-heading">
+            <div>
+                <p class="eyebrow">MORE FROM THE WORKBENCH</p>
+                <h2>Recent entries<span>.</span></h2>
+            </div>
+
+            <span class="journal-section-note">ARTICLES & FIELD NOTES</span>
+        </div>
+
+
+        <div class="journal-grid">
+
+            <!-- ENTRY 1: ATLAS-S3 -->
+
+            <a href="article.html?post=atlas-s3"
+               class="journal-card journal-card-link"
+               data-type="field-note"
+               aria-label="Read Notes from the Atlas-S3 project">
+
+                <div class="journal-card-visual atlas-visual">
+                    <span>HARDWARE / 001</span>
+                    <div class="journal-card-symbol">A<span>—</span>S3</div>
+                    <span class="visual-caption">ESP32-S3 DEVELOPMENT BOARD</span>
+                </div>
+
+                <div class="journal-card-body">
+
+                    <div class="journal-entry-meta">
+                        <span>FIELD NOTE</span>
+                        <span>HARDWARE</span>
+                    </div>
+
+                    <h3>Notes from the Atlas-S3 project</h3>
+
+                    <p>
+                        Design decisions, hardware choices and lessons from
+                        developing a compact ESP32-S3 development board.
+                    </p>
+
+                    <div class="journal-card-footer">
+
+                        <div class="journal-tags">
+                            <span>PCB Design</span>
+                            <span>ESP32</span>
+                        </div>
+
+                        <span class="journal-read-link">READ FIELD NOTE ↗</span>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <!-- ENTRY 2: SDR -->
+
+            <article class="journal-card" data-type="article">
+
+                <div class="journal-card-visual sdr-visual">
+                    <span>RF / 002</span>
+                    <div class="sdr-display">
+                        <div class="sdr-grid"></div>
+                        <div class="sdr-trace"></div>
+                    </div>
+                    <span class="visual-caption">SOFTWARE DEFINED RADIO</span>
+                </div>
+
+                <div class="journal-card-body">
+
+                    <div class="journal-entry-meta">
+                        <span>TECHNICAL ARTICLE</span>
+                        <span>RF & WIRELESS</span>
+                    </div>
+
+                    <h3>Exploring software-defined radio</h3>
+
+                    <p>
+                        Experiments with SDR, signal visualisation, GNU Radio
+                        and the possibilities of software-defined communication.
+                    </p>
+
+                    <div class="journal-card-footer">
+
+                        <div class="journal-tags">
+                            <span>SDR</span>
+                            <span>GNU Radio</span>
+                        </div>
+
+                        <span class="journal-coming-soon">COMING SOON</span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- ENTRY 3: ROBOTICS -->
+
+            <article class="journal-card" data-type="field-note">
+
+                <div class="journal-card-visual robotics-visual">
+                    <span>ROBOTICS / 003</span>
+                    <div class="robotics-symbol">
+                        <div class="robotics-ring"></div>
+                        <div class="robotics-core"></div>
+                    </div>
+                    <span class="visual-caption">AUTONOMOUS SYSTEMS</span>
+                </div>
+
+                <div class="journal-card-body">
+
+                    <div class="journal-entry-meta">
+                        <span>FIELD NOTE</span>
+                        <span>ROBOTICS</span>
+                    </div>
+
+                    <h3>Building systems that move</h3>
+
+                    <p>
+                        Thoughts and development notes from working with
+                        embedded control, robotics and autonomous systems.
+                    </p>
+
+                    <div class="journal-card-footer">
+
+                        <div class="journal-tags">
+                            <span>Robotics</span>
+                            <span>Embedded</span>
+                        </div>
+
+                        <span class="journal-coming-soon">COMING SOON</span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <p class="journal-empty" hidden>
+            No entries in this category yet.
+        </p>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+    <div class="wrap">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a class="logo" href="index.html">omkar<span>.</span></a>
+                <p>Designed & built with curiosity.</p>
+                <span class="footer-callsign">HAM OPERATOR · VU35OK</span>
+            </div>
+
+            <div class="footer-links">
+
+                <div>
+                    <small>NAVIGATION</small>
+                    <a href="index.html">Home</a>
+                    <a href="work.html">Work</a>
+                    <a href="journal.html">Journal</a>
+                    <a href="about.html">About</a>
+                </div>
+
+                <div>
+                    <small>CONNECT</small>
+                    <a href="https://github.com/OmkarKnkr" target="_blank" rel="noreferrer">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/omkarknkr/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                    <a href="https://www.instagram.com/ohmtronics/" target="_blank" rel="noreferrer">Instagram ↗</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year">2026</span> Omkar Kunkolienker</span>
+        </div>
+
+    </div>
+</footer>
+
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+    ↑
+</button>
+
+
+<script src="script.js"></script>
+
+<script>
+    // Journal category filters
+
+    const filterButtons = document.querySelectorAll(".journal-filter");
+
+    const journalEntries = document.querySelectorAll(
+        ".journal-feature, .journal-card"
+    );
+
+    const emptyMessage = document.querySelector(".journal-empty");
+
+    filterButtons.forEach(button => {
+        button.addEventListener("click", () => {
+
+            const filter = button.dataset.filter;
+            let visibleCount = 0;
+
+            filterButtons.forEach(item => {
+                const active = item === button;
+                item.classList.toggle("active", active);
+                item.setAttribute("aria-pressed", String(active));
+            });
+
+            journalEntries.forEach(entry => {
+                const visible =
+                    filter === "all" || entry.dataset.type === filter;
+
+                entry.hidden = !visible;
+
+                if (visible) visibleCount++;
+            });
+
+            emptyMessage.hidden = visibleCount !== 0;
+        });
+    });
+</script>
+
+</body>
+</html>
